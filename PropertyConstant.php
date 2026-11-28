@@ -1,6 +1,6 @@
-Construct dan destuc p3
-
 <?php
+
+namespace pbo_donto\Marketplace;
 
 class produk{
     public string $kode;
@@ -23,20 +23,4 @@ class produk{
         return $this->harga + ($this->harga*self::pajak);
     }
 }
-//object
-$produk = new produk("PRD001", "laptop", 10000000, 5);
-//$produk->kode="PRD001";
-//$produk->nama="laptop";
-//$produk->harga=10000000;
-//$produk->stok=5;
 
-echo "nama produk : ".$produk->nama;
-echo "<br/>";
-echo "harga :".$produk->harga;
-echo "<br/>";
-echo "stok:". $produk->stok;
-echo "<br/>";
-echo "pajak:". $produk->pajak() . "%";
-echo "<br/>";
-echo"<br/>";
-echo "total harga setelah pajak: Rp. ".$produk->total();
