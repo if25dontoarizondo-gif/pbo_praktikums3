@@ -1,5 +1,6 @@
-method-static p2
-?php
+Construct dan destuc p3
+
+<?php
 
 class produk{
     public string $kode;
@@ -8,7 +9,12 @@ class produk{
     public int $stok;
     // constant
     public const pajak = 0.11;
-
+    public function __construct($kode,$nama,$harga,$stok){
+        $this->kode=$kode;
+        $this->nama=$nama;
+        $this->harga=$harga;
+        $this->stok=$stok;
+    }
     public function pajak(){
         return  self::pajak * 100;
     }
@@ -18,11 +24,11 @@ class produk{
     }
 }
 //object
-$produk = new produk();
-$produk->kode="PRD001";
-$produk->nama="laptop";
-$produk->harga=10000000;
-$produk->stok=5;
+$produk = new produk("PRD001", "laptop", 10000000, 5);
+//$produk->kode="PRD001";
+//$produk->nama="laptop";
+//$produk->harga=10000000;
+//$produk->stok=5;
 
 echo "nama produk : ".$produk->nama;
 echo "<br/>";
