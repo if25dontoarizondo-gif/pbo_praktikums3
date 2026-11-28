@@ -1,18 +1,32 @@
-
 <?php
 
+//panggil file PropertyConstant.php
 require('./PropertyConstant.php');
 
 use pbo_donto\Marketplace\Produk;
 
-//object
-$produk = new Produk();
+// object
+$produk = new produk();
 
-$produk->setKode('P0001')->setNama('Laptop')->setHarga('10000000')->setstok(5);
+$produk->setKode('P0001')
+       ->setNama('Laptop')
+       ->setHarga(10000000)
+       ->setStok(5);
 
+//mengisi class
+// $produk->kode = "P001";
+// $produk->nama = "Laptop";
+// $produk->harga = 10000000;
+// $produk->stok = 5;
 
-echo "Produk : ",$produk->getNama(), "<br>";
-echo "Harga : Rp.", $produk->getHarga(), "<br>";
-echo "Stok : ", $produk->getStok(), "<br>";
-echo "Pajak : ", $produk->pajak(), "% <br> <br> ";
-echo "Total setelah  harga pajak : Rp.", $produk->total(), "<br>";
+//output
+echo "Produk:". $produk->getNama()
+."<br>";
+echo "Harga:  Rp".$produk->getHarga() 
+."<br>";
+
+echo "Stok:".  $produk->getStok()
+."<br>";
+
+echo "Pajak:".  $produk->pajak() . "%";
+echo "<br>";
