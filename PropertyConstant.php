@@ -1,5 +1,5 @@
-property constant p1
-<?php
+method-static p2
+?php
 
 class produk{
     public string $kode;
@@ -8,6 +8,14 @@ class produk{
     public int $stok;
     // constant
     public const pajak = 0.11;
+
+    public function pajak(){
+        return  self::pajak * 100;
+    }
+
+    public function total(){
+        return $this->harga + ($this->harga*self::pajak);
+    }
 }
 //object
 $produk = new produk();
@@ -16,21 +24,13 @@ $produk->nama="laptop";
 $produk->harga=10000000;
 $produk->stok=5;
 
-// hitung pajak
-$pajak =produk::pajak * 100;
-$jumlahpajak= $produk->harga * produk::pajak;
-
-// total harga
-$totalharga = $produk->harga + $jumlahpajak;
-
 echo "nama produk : ".$produk->nama;
 echo "<br/>";
 echo "harga :".$produk->harga;
 echo "<br/>";
 echo "stok:". $produk->stok;
 echo "<br/>";
-echo "pajak:". $pajak . "%";
+echo "pajak:". $produk->pajak() . "%";
 echo "<br/>";
 echo"<br/>";
-echo "total harga setelah pajak:".$totalharga;
-// update branch PropertyConstant
+echo "total harga setelah pajak: Rp. ".$produk->total();
