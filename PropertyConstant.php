@@ -1,6 +1,6 @@
 <?php
 
-namespace pbo_donto\Marketplace;
+namespace Pbo\Marketplace;
 
 trait produk{
 
