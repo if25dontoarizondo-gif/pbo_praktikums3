@@ -3,7 +3,7 @@
 //panggil file PropertyConstant.php
 require('./PropertyConstant.php');
 
-use pbo_donto\Marketplace\Produk;
+use Pbo\Marketplace\Produk;
 
 // object
 $produk = new produk();
@@ -30,3 +30,5 @@ echo "Stok:".  $produk->getStok()
 
 echo "Pajak:".  $produk->pajak() . "%";
 echo "<br>";
+
+echo "<br> Total harga setelah pajak:". "Rp.". $produk->total();
